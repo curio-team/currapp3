@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 #[Table('module_versies')]
 class ModuleVersie extends Model
@@ -58,16 +57,6 @@ class ModuleVersie extends Model
     public function vakken(): BelongsToMany
     {
         return $this->belongsToMany(VakInUitvoer::class, 'module_vak')->withPivot(['week_start', 'week_eind'])->withTimestamps();
-    }
-
-    public function leerdoelen(): MorphToMany
-    {
-        return $this->morphToMany(Leerdoel::class, 'leerdoelable')->using(Leerdoelable::class)->withPivot('id');
-    }
-
-    public function acceptatiecriteria(): BelongsToMany
-    {
-        return $this->belongsToMany(Acceptatiecriterium::class, 'acceptatiecriterium_module')->withPivot(['voldoet', 'opmerking', 'reviewer_id']);
     }
 
     public function comments(): MorphMany

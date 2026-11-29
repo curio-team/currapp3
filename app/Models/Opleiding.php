@@ -36,11 +36,6 @@ class Opleiding extends Model
         return $this->hasMany(Leerlijn::class)->orderBy('naam');
     }
 
-    public function acceptatiecriteria(): HasMany
-    {
-        return $this->hasMany(Acceptatiecriterium::class);
-    }
-
     public function modules(): HasManyThrough
     {
         return $this->hasManyThrough(Module::class, Leerlijn::class)->orderBy('naam');

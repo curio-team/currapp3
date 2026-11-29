@@ -122,16 +122,6 @@
         <div class="col">
             <div class="accordion">
                 <div class="accordion-item">
-                    <button class="accordion-header accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panel6" aria-expanded="true" aria-controls="panel6">
-                        Acceptatiecriteria
-                    </button>
-                    <div id="panel6" class="accordion-collapse collapse">
-                        <div class="accordion-body">
-                            TODO
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item">
                     <button class="accordion-header accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panel7" aria-expanded="true" aria-controls="panel7">
                         Comments
                     </button>

@@ -9,7 +9,6 @@
                 @if($item->uitvoeren->count())
                     <p>Je gaat het blok <strong>{{ $item->naam }}</strong> verwijderen. Dit blok kent <strong>{{ $item->uitvoeren->count() }}</strong> uitvoeren.</p>
                     <p>Je verwijdert <em>alle</em> uitvoeren inclusief de koppelingen met vakken en modules.</p>
-                    <p>Je verwijdert ook alle aspecten, omdat de koppelingen met leerdoelen worden verbroken.</p>
                     <p>Tenslotte verwijder je alle comments op dit blok <em>en</em> op modules, zolang het comment bij een uitvoer van dit blok hoort.</p>
                 @else
                     <p>Je gaat het blok <strong>{{ $item->naam }}</strong> verwijderen.</p>

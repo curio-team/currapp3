@@ -7,12 +7,13 @@ use App\Models\ModuleVersie;
 use App\Models\Opleiding;
 use App\Models\Uitvoer;
 use App\Models\VakInUitvoer;
+use Carbon\CarbonImmutable;
 
 class Cohorten extends MyComponent
 {
     public Opleiding $opleiding;
 
-    protected $className = \App\Models\Cohort::class;
+    protected $className = Cohort::class;
 
     protected $rules = [
         'item.naam' => 'required',
@@ -63,14 +64,6 @@ class Cohorten extends MyComponent
                 $vak->delete();
             }
 
-            foreach ($uitvoer->leerdoelen as $leerdoel) {
-                foreach ($leerdoel->pivot->aspecten as $aspect) {
-                    $aspect->delete();
-                }
-            }
-
-            $uitvoer->leerdoelen()->detach();
-
             foreach ($uitvoer->comments as $comment) {
                 $comment->delete();
             }
@@ -88,8 +81,8 @@ class Cohorten extends MyComponent
         $this->validate($this->copyrules);
         $cohort_oud = Cohort::find($this->kopieer_van);
 
-        $this->item->datum_start = \Carbon\CarbonImmutable::createFromFormat('Y-m-d', $cohort_oud->datum_start)->addYears($this->kopieer_jaren);
-        $this->item->datum_eind = \Carbon\CarbonImmutable::createFromFormat('Y-m-d', $cohort_oud->datum_eind)->addYears($this->kopieer_jaren);
+        $this->item->datum_start = CarbonImmutable::createFromFormat('Y-m-d', $cohort_oud->datum_start)->addYears($this->kopieer_jaren)->toDateString();
+        $this->item->datum_eind = CarbonImmutable::createFromFormat('Y-m-d', $cohort_oud->datum_eind)->addYears($this->kopieer_jaren)->toDateString();
         $this->opleiding->cohorten()->save($this->item);
 
         foreach ($cohort_oud->uitvoeren as $uitvoer_oud) {
@@ -111,7 +104,7 @@ class Cohorten extends MyComponent
                 $uitvoer_nieuw->weeks = $uitvoer_oud->weeks;
 
                 $maanden_per_blok = 11 / $this->opleiding->blokken_per_jaar;
-                $start_schooljaar = new \Carbon\CarbonImmutable("{$schooljaar_nieuw}-09-01");
+                $start_schooljaar = new CarbonImmutable("{$schooljaar_nieuw}-09-01");
 
                 $monthsToAdd = $maanden_per_blok * ($uitvoer_oud->blok_in_schooljaar - 1);
                 $daysToAdd = 28 * ($monthsToAdd - floor($monthsToAdd));

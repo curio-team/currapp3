@@ -2,24 +2,20 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Http;
+
 class WeeksApi
 {
     public static function get($path = '')
     {
-        $config = [];
+        $request = Http::acceptJson();
 
         if (config('sdclient.ssl_verify_peer') === 'no') {
-            $config = ['curl' => [CURLOPT_SSL_VERIFYPEER => false]];
+            $request = $request->withOptions(['curl' => [CURLOPT_SSL_VERIFYPEER => false]]);
         }
 
-        $client = new \GuzzleHttp\Client($config);
+        $response = $request->get(weeks_api_url($path))->throw();
 
-        $response = $client->request('GET', weeks_api_url($path), [
-            'headers' => [
-                'Accept' => 'application/json',
-            ],
-        ]);
-
-        return collect(json_decode((string) $response->getBody(), true));
+        return collect($response->json());
     }
 }

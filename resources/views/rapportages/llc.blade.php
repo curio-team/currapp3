@@ -33,7 +33,7 @@
     <table class="table table-sm table-hover table-striped-columns text-center m-0">
         <tr>
             <th class="table-secondary"></th>
-            @foreach($per_vak->first() as $blok => $values)
+            @foreach($per_vak->first() ?? [] as $blok => $values)
                 <th class="table-secondary">{{ $blok }}</th>
             @endforeach
         </tr>

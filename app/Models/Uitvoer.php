@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 #[Table('uitvoeren')]
 class Uitvoer extends Model
@@ -49,11 +48,6 @@ class Uitvoer extends Model
             ->join('vakken', 'vakken.id', '=', 'vakken_in_uitvoer.vak_id')
             ->select('vakken_in_uitvoer.*')
             ->orderBy('vakken.volgorde');
-    }
-
-    public function leerdoelen(): MorphToMany
-    {
-        return $this->morphToMany(Leerdoel::class, 'leerdoelable')->using(Leerdoelable::class)->withPivot('id');
     }
 
     public function comments(): HasMany

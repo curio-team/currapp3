@@ -82,14 +82,6 @@ class CohortShow extends MyComponent
             $vak->delete();
         }
 
-        foreach ($this->item->leerdoelen as $leerdoel) {
-            foreach ($leerdoel->pivot->aspecten as $aspect) {
-                $aspect->delete();
-            }
-        }
-
-        $this->item->leerdoelen()->detach();
-
         foreach ($this->item->comments as $comment) {
             $comment->delete();
         }

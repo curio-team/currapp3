@@ -46,18 +46,11 @@ class Blokken extends MyComponent
                 $vak->delete();
             }
 
-            foreach ($uitvoer->leerdoelen as $leerdoel) {
-                foreach ($leerdoel->pivot->aspecten as $aspect) {
-                    $aspect->delete();
-                }
-            }
-
-            $uitvoer->leerdoelen()->detach();
-
             foreach ($uitvoer->comments as $comment) {
                 $comment->delete();
             }
 
+            $uitvoer->cohorten()->detach();
             $uitvoer->delete();
         }
 

@@ -187,21 +187,6 @@ class DatabaseSeeder extends Seeder
         }
 
         //
-        // Acceptatiecriteria
-        //
-        \App\Models\Acceptatiecriterium::factory()
-            ->count(25)
-            ->for($opleiding)
-            ->create();
-
-        $ids = \App\Models\Acceptatiecriterium::all()->pluck('id')->toArray();
-        foreach (\App\Models\ModuleVersie::limit(10)->get() as $module) {
-            for ($i = 0; $i < rand(1, 4); $i++) {
-                $module->acceptatiecriteria()->attach(fake()->randomElement($ids), ['voldoet' => rand(0, 1)]);
-            }
-        }
-
-        //
         // Feedbackmomenten
         //
         foreach (\App\Models\VakInUitvoer::with('modules')->get() as $vak) {

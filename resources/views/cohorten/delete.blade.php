@@ -9,7 +9,6 @@
                 @if($item->uitvoeren->count())
                     <p>Je gaat het cohort <strong>{{ $item->naam }}</strong> verwijderen. Dit cohort kent <strong>{{ $item->uitvoeren->count() }}</strong> blokken.</p>
                     <p>Je verwijdert <em>alle</em> uitvoeren inclusief de koppelingen met vakken en modules.</p>
-                    <p>Je verwijdert ook alle aspecten, omdat de koppelingen met leerdoelen worden verbroken.</p>
                     <p>Tenslotte verwijder je alle comments op modules, zolang het comment bij een uitvoer van dit cohort hoort.</p>
                 @else
                     <p>Je gaat het cohort <strong>{{ $item->naam }}</strong> verwijderen.</p>
