@@ -4,10 +4,14 @@
         <div class="d-flex justify-content-center align-items-center" style="grid-column: {{ $uitvoer->vakken->sum('aantal_kolommen')+2 }}; grid-row: {{ $i+1 }}; text-align: center;"><em>{{ $i }}</em></div>
     @endfor
 
-    <?php $counter = 1; ?>
+    @php
+$counter = 1
+@endphp
     @foreach($uitvoer->vakken as $vak)
         <div class="vak-header lh-1 mt-1 mb-2" style="grid-column: {{ $counter+1 }} / span {{ $vak->aantal_kolommen }}; grid-row: 1;">
-            <?php $counter += $vak->aantal_kolommen; ?>
+            @php
+$counter += $vak->aantal_kolommen
+@endphp
             <div class="vak-header-left">
                 <strong>{{ $vak->parent->naam }}</strong><br>
                 {{-- <small>
