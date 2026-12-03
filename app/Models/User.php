@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -11,16 +13,11 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+#[WithoutIncrementing]
+#[Hidden('password', 'remember_token')]
 class User extends Authenticatable
 {
     use HasApiTokens, Notifiable;
-
-    public $incrementing = false;
-
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
 
     protected function naam(): Attribute
     {

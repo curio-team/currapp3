@@ -108,7 +108,7 @@ class DropUnusedTablesMigrationTest extends TestCase
         DB::table('acceptatiecriterium_leerlijn')->insert(['acceptatiecriterium_id' => $criteriumId, 'leerlijn_id' => $leerlijnId]);
 
         $leerdoelId = DB::table('leerdoelen')->insertGetId(['leerlijn_id' => $leerlijnId, 'tekst_kort' => 'Test']);
-        $leerdoelableId = DB::table('leerdoelables')->insertGetId(['leerdoel_id' => $leerdoelId, 'leerdoelable_id' => $uitvoerId, 'leerdoelable_type' => 'App\\Models\\Uitvoer']);
+        $leerdoelableId = DB::table('leerdoelables')->insertGetId(['leerdoel_id' => $leerdoelId, 'leerdoelable_id' => $uitvoerId, 'leerdoelable_type' => \App\Models\Uitvoer::class]);
         DB::table('aspecten')->insert(['leerdoelable_id' => $leerdoelableId, 'voldoende' => 'Test']);
     }
 }
