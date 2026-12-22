@@ -111,9 +111,9 @@
                     <h1 class="modal-title fs-5" id="fbmDeleteModalLabel">Weet je het zeker?</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" wire:click.prevent="clearItem()"></button>
                 </div>
-                @if(isset($fbm))
+                @isset($fbm)
                     <div class="modal-body">Als je verder gaat, wordt het feedbackmoment alleen ontkoppeld van de huidige versie.</div>
-                @endif
+                @endisset
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light"   data-bs-dismiss="modal" wire:click.prevent="clearItem()">Annuleren</button>
                     <button type="button" class="btn btn-danger" wire:click.prevent="destroy()">

@@ -33,7 +33,7 @@
     @include('uitvoeren.link_vak')
         {{-- @include('uitvoeren.edit_studiepunten_blok') --}}
 
-    @if(session('vakken_update_preview'))
+    @session('vakken_update_preview')
         <div class="modal fade" id="linkVakPreviewModal" tabindex="-1" role="dialog" aria-labelledby="linkVakPreviewModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down" role="document">
                 <form class="modal-content" method="POST" action="{{ route('uitvoeren.link.vak', $uitvoer) }}">
@@ -44,19 +44,19 @@
                     </div>
                     <div class="modal-body">
                         Je gaat de volgende wijzigingen toepassen op <strong>{{ $uitvoer->naam }}</strong>:
-                        @foreach (session('vakken_update_preview')['added'] as $vak)
+                        @foreach ($value['added'] as $vak)
                             <div class="text-success fw-bold"><i class="fa-solid fa-plus"></i> {{ \App\Models\Vak::find($vak)->naam }}</div>
                             <input type="hidden" name="added[]" value="{{ $vak }}">
                         @endforeach
-                        @foreach (session('vakken_update_preview')['removed'] as $vak)
+                        @foreach ($value['removed'] as $vak)
                             <div class="text-danger fw-bold"><i class="fa-solid fa-minus"></i> {{ \App\Models\Vak::find($vak)->naam }}</div>
                             <input type="hidden" name="removed[]" value="{{ $vak }}">
                         @endforeach
-                        @foreach (session('vakken_update_preview')['keuzegroep_added'] as $key => $value)
+                        @foreach ($value['keuzegroep_added'] as $key => $value)
                             <div class="text-primary fw-bold"><i class="fa-solid fa-link"></i> {{ \App\Models\Vak::find($key)->naam }} koppelen aan {{ \App\Models\Vak::find($value)->naam }}</div>
                             <input type="hidden" name="keuzegroep_added[{{ $key }}]" value="{{ $value }}">
                         @endforeach
-                        @foreach (session('vakken_update_preview')['keuzegroep_removed'] as $key => $value)
+                        @foreach ($value['keuzegroep_removed'] as $key => $value)
                             <div class="text-primary fw-bold"><i class="fa-solid fa-unlink"></i> {{ \App\Models\VakInUitvoer::find($value)->parent->naam }} niet meer gekoppeld aan een ander vak.</div>
                             <input type="hidden" name="keuzegroep_removed[{{ $key }}]" value="{{ $value }}">
                         @endforeach
@@ -85,9 +85,9 @@
                 new bootstrap.Modal('#linkVakPreviewModal').show();
             });
         </script>
-    @endif
+    @endsession
 
-    @if(session('link_module_preview'))
+    @session('link_module_preview')
         <div class="modal fade" id="linkModulePreviewModal" tabindex="-1" role="dialog" aria-labelledby="linkModulePreviewModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down" role="document">
                 <form class="modal-content" method="POST" action="{{ route('uitvoeren.link.module', $uitvoer) }}">
@@ -100,18 +100,18 @@
                         Je gaat de volgende wijzigingen toepassen op <strong>{{ $uitvoer->naam }}</strong>:
                         <div class="text-success fw-bold">
                             <i class="fa-solid fa-plus"></i>
-                            {{ \App\Models\Module::find(session('link_module_preview')['module_id'])->naam }}
+                            {{ \App\Models\Module::find($value['module_id'])->naam }}
                             <span class="fw-normal">bij</span>
-                            {{ \App\Models\VakInUitvoer::find(session('link_module_preview')['vak_id'])->parent->naam }}
+                            {{ \App\Models\VakInUitvoer::find($value['vak_id'])->parent->naam }}
                             <span class="fw-normal">in week</span>
-                            {{ session('link_module_preview')['week_start'] }}
+                            {{ $value['week_start'] }}
                             <span class="fw-normal">t/m</span>
-                            {{ session('link_module_preview')['week_eind'] }}
+                            {{ $value['week_eind'] }}
 
-                            <input type="hidden" name="vak_id" value="{{ session('link_module_preview')['vak_id'] }}">
-                            <input type="hidden" name="module_id" value="{{ session('link_module_preview')['module_id'] }}">
-                            <input type="hidden" name="week_start" value="{{ session('link_module_preview')['week_start'] }}">
-                            <input type="hidden" name="week_eind" value="{{ session('link_module_preview')['week_eind'] }}">
+                            <input type="hidden" name="vak_id" value="{{ $value['vak_id'] }}">
+                            <input type="hidden" name="module_id" value="{{ $value['module_id'] }}">
+                            <input type="hidden" name="week_start" value="{{ $value['week_start'] }}">
+                            <input type="hidden" name="week_eind" value="{{ $value['week_eind'] }}">
                         </div>
                         <hr class="my-3">
                         Wil je deze wijzigingen <strong>ook toepassen</strong> op de volgende niet-gestarte uitvoeren van dit blok?
@@ -138,9 +138,9 @@
                 new bootstrap.Modal('#linkModulePreviewModal').show();
             });
         </script>
-    @endif
+    @endsession
 
-    {{-- @if(session('edit_points_preview'))
+    {{-- @session('edit_points_preview')
         <div class="modal fade" id="editStudiepuntenBlokPreviewModal" tabindex="-1" role="dialog" aria-labelledby="editStudiepuntenBlokPreviewModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down" role="document">
                 <form class="modal-content" method="POST" action="{{ route('uitvoeren.edit.points', $uitvoer) }}">
@@ -151,8 +151,8 @@
                     </div>
                     <div class="modal-body">
                         Je gaat de volgende wijzigingen toepassen op <strong>{{ $uitvoer->naam }}</strong>:
-                        <div class="text-primary"><i class="fa-regular fa-edit fa-fw"></i>Van <strong>{{ $uitvoer->points }}</strong> <i class="fa-solid fa-arrow-right-long"></i> <strong>{{ session('edit_points_preview')['points'] }}</strong> studiepunten voor het gehele blok.</div>
-                        <input type="hidden" name="points" value="{{ session('edit_points_preview')['points'] }}" />
+                        <div class="text-primary"><i class="fa-regular fa-edit fa-fw"></i>Van <strong>{{ $uitvoer->points }}</strong> <i class="fa-solid fa-arrow-right-long"></i> <strong>{{ $value['points'] }}</strong> studiepunten voor het gehele blok.</div>
+                        <input type="hidden" name="points" value="{{ $value['points'] }}" />
                         <hr class="my-3">
                         Wil je deze wijzigingen <strong>ook toepassen</strong> op de volgende niet-gestarte uitvoeren van dit blok?
                         <input type="hidden" name="uitvoeren[]" value="{{ $uitvoer->id }}">
@@ -178,7 +178,7 @@
                 new bootstrap.Modal('#editStudiepuntenBlokPreviewModal').show();
             });
         </script>
-    @endif --}}
+    @endsession --}}
 
     <div class="modal fade" id="editWeeksModal" tabindex="-1" role="dialog" aria-labelledby="editWeeksModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down" role="document">
@@ -205,7 +205,7 @@
         </div>
     </div>
 
-    @if(session('edit_weeks_preview'))
+    @session('edit_weeks_preview')
         <div class="modal fade" id="editWeeksPreviewModal" tabindex="-1" role="dialog" aria-labelledby="editWeeksPreviewModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down" role="document">
                 <form class="modal-content" method="POST" action="{{ route('uitvoeren.edit.weeks', $uitvoer) }}">
@@ -216,8 +216,8 @@
                     </div>
                     <div class="modal-body">
                         Je gaat de volgende wijzigingen toepassen op <strong>{{ $uitvoer->naam }}</strong>:
-                        <div class="text-primary"><i class="fa-regular fa-edit fa-fw"></i>Van <strong>{{ $uitvoer->weeks }}</strong> <i class="fa-solid fa-arrow-right-long"></i> <strong>{{ session('edit_weeks_preview')['weeks'] }}</strong> weken.</div>
-                        <input type="hidden" name="weeks" value="{{ session('edit_weeks_preview')['weeks'] }}" />
+                        <div class="text-primary"><i class="fa-regular fa-edit fa-fw"></i>Van <strong>{{ $uitvoer->weeks }}</strong> <i class="fa-solid fa-arrow-right-long"></i> <strong>{{ $value['weeks'] }}</strong> weken.</div>
+                        <input type="hidden" name="weeks" value="{{ $value['weeks'] }}" />
                         <hr class="my-3">
                         Wil je deze wijzigingen <strong>ook toepassen</strong> op de volgende niet-gestarte uitvoeren van dit blok?
                         <input type="hidden" name="uitvoeren[]" value="{{ $uitvoer->id }}">
@@ -243,6 +243,6 @@
                 new bootstrap.Modal('#editWeeksPreviewModal').show();
             });
         </script>
-    @endif
+    @endsession
 
 @endsection

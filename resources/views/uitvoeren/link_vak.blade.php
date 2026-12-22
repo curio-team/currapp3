@@ -24,7 +24,7 @@
                                     @foreach ($opleiding->vakken as $vak2)
                                         @if($vak->id != $vak2->id)
                                             <option value="{{ $vak2->id }}"
-                                            <?php
+                                            @php
                                                 if($uitvoer->vakken->contains('vak_id', $vak->id))
                                                 {
                                                     $vakinuitvoer = \App\Models\VakInUitvoer::where('uitvoer_id', $uitvoer->id)->where('vak_id', $vak->id)->first();
@@ -34,7 +34,7 @@
                                                         echo "selected";
                                                     }
                                                 }
-                                            ?>
+@endphp
                                             >{{ $vak2->naam }}</option>
                                         @endif
                                     @endforeach

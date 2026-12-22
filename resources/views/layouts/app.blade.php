@@ -44,7 +44,7 @@
                         <a class="nav-link"
                            href="{{ route('home') }}">Home</a>
                     </li>
-                    @if(isset($opleiding))
+                    @isset($opleiding)
                     <li class="nav-item">
                         <a class="nav-link"
                            href="{{ route('opleidingen.modules', $opleiding) }}">Modules</a>
@@ -69,9 +69,9 @@
                         </li>
 
                     </ul>
-                    @endif
+                    @endisset
                 </ul>
-                @if(isset($opleiding))
+                @isset($opleiding)
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle"
@@ -111,7 +111,7 @@
                     </li>
 
                 </ul>
-                @endif
+                @endisset
             </div>
         </div>
     </nav>
