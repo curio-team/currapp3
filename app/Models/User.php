@@ -38,7 +38,7 @@ class User extends Authenticatable
 
     public function comments(): HasMany
     {
-        return $this->hasMany(Comment::class, 'eigenaar_id');
+        return $this->hasMany(Comment::class, 'auteur_id');
     }
 
     public function taken(): HasMany
