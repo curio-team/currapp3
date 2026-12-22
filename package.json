@@ -13,7 +13,7 @@
         "lodash": "^4.17.21",
         "postcss": "^8.4.39",
         "sass": "^1.77.6",
-        "vite": "^7.0.7",
+        "vite": "^7.3.8",
         "concurrently": "^10.0.3"
     },
     "optionalDependencies": {
