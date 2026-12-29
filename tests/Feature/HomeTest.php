@@ -34,6 +34,18 @@ class HomeTest extends TestCase
         $this->assertTrue($newUser->fresh()->teams->contains($c->team));
     }
 
+    public function test_homepage_does_not_redirect_loop_when_database_has_no_teams(): void
+    {
+        $user = $this->createUser(['id' => 'cd03', 'email' => 'cd03@example.test']);
+
+        $this->actingAs($user)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertViewIs('users.standaard');
+
+        $this->assertTrue($user->fresh()->teams->isEmpty());
+    }
+
     public function test_choosing_a_default_opleiding(): void
     {
         $c = $this->createCurriculum();

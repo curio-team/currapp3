@@ -17,9 +17,13 @@ class HomeController extends Controller
             // /
             // / TIJDELIJK!!!
             if (! $user->teams->count()) {
-                $user->teams()->attach(Team::first());
+                $team = Team::first();
 
-                return redirect('/');
+                if ($team) {
+                    $user->teams()->attach($team);
+
+                    return redirect('/');
+                }
             }
             // / TIJDELIJK!!!
             // /
