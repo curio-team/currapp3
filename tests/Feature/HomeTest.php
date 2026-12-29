@@ -19,7 +19,8 @@ class HomeTest extends TestCase
             ->get(route('home'))
             ->assertOk()
             ->assertViewIs('users.standaard')
-            ->assertSee($c->opleiding->naam);
+            ->assertSee($c->opleiding->naam)
+            ->assertDontSee('Er zijn geen opleidingen gevonden');
     }
 
     public function test_user_without_team_is_added_to_the_first_team(): void
@@ -41,7 +42,19 @@ class HomeTest extends TestCase
         $this->actingAs($user)
             ->get(route('home'))
             ->assertOk()
-            ->assertViewIs('users.standaard');
+            ->assertViewIs('users.standaard')
+            ->assertSee('Er zijn geen opleidingen gevonden');
+    }
+
+    public function test_seed_hint_is_only_shown_in_local_environment(): void
+    {
+        $user = $this->createUser();
+
+        $this->actingAs($user)->get(route('home'))->assertDontSee('db:seed');
+
+        $this->app['env'] = 'local';
+
+        $this->actingAs($user)->get(route('home'))->assertSee('db:seed');
     }
 
     public function test_choosing_a_default_opleiding(): void
