@@ -16,8 +16,9 @@ class HomeController extends Controller
         if (! $user->standaard_opleiding) {
             // /
             // / TIJDELIJK!!!
-            if (! $user->teams->count()) {
-                $user->teams()->attach(Team::first());
+            // Without any teams (e.g. an unseeded database) redirecting would loop forever.
+            if ($user->teams->isEmpty() && $team = Team::first()) {
+                $user->teams()->attach($team);
 
                 return redirect('/');
             }
